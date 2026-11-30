@@ -1,4 +1,4 @@
-/* Mis cielos v1.0.0 · capa propia sobre Torija v1.0.0 */
+/* Mis cielos v1.1.0 · capa propia sobre Torija v1.0.0 */
 html { scroll-behavior: smooth; }
 body.torija { margin: 0; min-height: 100dvh; }
 .torija img { display: block; max-width: 100%; height: auto; }
@@ -62,6 +62,7 @@ body.torija { margin: 0; min-height: 100dvh; }
 .cal-dia button { all: unset; display: block; width: 100%; height: 100%; cursor: zoom-in; }
 .cal-dia button:focus-visible { outline: 3px solid var(--tj-text); outline-offset: -3px; border-radius: 6px; }
 .cal-dia img { width: 100%; height: 100%; object-fit: cover; }
+.cal-fotos { position: absolute; bottom: 3px; right: 3px; min-width: 1.15rem; padding: 2px 3px; border-radius: 999px; background: var(--tj-text); color: var(--tj-surface); font-size: var(--tj-text-xs); font-weight: 700; line-height: 1; text-align: center; pointer-events: none; }
 .cal-num { position: absolute; top: 3px; left: 5px; font-size: 11px; font-weight: 700; line-height: 1; color: var(--tj-surface); text-shadow: 0 1px 2px rgb(0 0 0 / 70%); pointer-events: none; }
 .cal-dia--sin .cal-num, .cal-dia--futuro .cal-num { color: var(--tj-muted); text-shadow: none; }
 .cal-dia--atenuado img { opacity: .2; filter: grayscale(1); }

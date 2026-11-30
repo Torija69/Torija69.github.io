@@ -1,7 +1,7 @@
-/* Mis cielos v1.0.0 */
+/* Mis cielos v1.1.0 */
 (function () {
   "use strict";
-  var VERSION = "1.0.0";
+  var VERSION = "1.1.0";
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var SEMANA = ["L", "M", "X", "J", "V", "S", "D"];
   var $ = function (id) { return document.getElementById(id); };
@@ -12,7 +12,10 @@
     return fechaObj(f).toLocaleDateString("es-ES", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   }
   function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
-  function ruta(d, mini) { return "img/" + datos.anio + "/" + (mini ? "thumb/" : "") + d.fecha + ".webp"; }
+  function ruta(d, mini) {
+    var nombre = d.archivo || d.fecha;
+    return "img/" + datos.anio + "/" + (mini ? "thumb/" : "") + encodeURIComponent(nombre) + ".webp";
+  }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
 
   function cargar(anio) {
@@ -33,7 +36,7 @@
     $("portada-boton").onclick = function (e) { abrir(dias, dias.length - 1, e.currentTarget); };
     // Cifras
     var amaneceres = dias.filter(function (d) { return d.tipo === "amanecer"; }).length;
-    var cifras = [["Días con foto", dias.length], ["Amaneceres", amaneceres], ["Atardeceres", dias.length - amaneceres]];
+    var cifras = [["Días con foto", new Set(dias.map(function (d) { return d.fecha; })).size], ["Amaneceres", amaneceres], ["Atardeceres", dias.length - amaneceres]];
     var dl = $("cifras"); dl.textContent = "";
     cifras.forEach(function (c) { var w = el("div"); w.appendChild(el("dt", null, c[0])); w.appendChild(el("dd", null, String(c[1]))); dl.appendChild(w); });
     pintarMeses();
@@ -67,8 +70,18 @@
 
   function pintarCalendario() {
     var cont = $("cal"); cont.textContent = "";
-    var porFecha = {}; datos.dias.forEach(function (d) { porFecha[d.fecha] = d; });
+    var porFecha = new Map();
+    datos.dias.forEach(function (d) {
+      if (!porFecha.has(d.fecha)) porFecha.set(d.fecha, []);
+      porFecha.get(d.fecha).push(d);
+    });
     var visibles = datos.dias.filter(function (d) { return filtro === "todos" || d.tipo === filtro; });
+    var visiblesPorFecha = new Map();
+    visibles.forEach(function (d, i) {
+      var grupo = visiblesPorFecha.get(d.fecha);
+      if (grupo) grupo.total++;
+      else visiblesPorFecha.set(d.fecha, { primero: i, total: 1 });
+    });
     var ultima = datos.dias[datos.dias.length - 1].fecha;
     var ultMes = +ultima.slice(5, 7);
     for (var m = 1; m <= ultMes; m++) {
@@ -87,16 +100,23 @@
       var total = new Date(datos.anio, m, 0).getDate();
       for (var dnum = 1; dnum <= total; dnum++) {
         var f = datos.anio + "-" + mm + "-" + String(dnum).padStart(2, "0");
-        var d = porFecha[f];
+        var fotos = porFecha.get(f);
         var c = el("div", "cal-dia"); c.setAttribute("role", "listitem");
-        if (d) {
-          var activa = filtro === "todos" || d.tipo === filtro;
+        if (fotos) {
+          var grupo = visiblesPorFecha.get(f);
+          var d = grupo ? visibles[grupo.primero] : fotos[0];
           var b = el("button"); b.type = "button";
-          b.setAttribute("aria-label", cap(fechaLarga(f)) + ", " + d.tipo);
+          var detalle = grupo && grupo.total > 1 ? grupo.total + " fotos" : d.tipo;
+          b.setAttribute("aria-label", cap(fechaLarga(f)) + ", " + detalle);
           var im = el("img"); im.src = ruta(d, true); im.alt = ""; im.loading = "lazy"; im.decoding = "async";
           b.appendChild(im);
-          if (activa) {
-            (function (dd) { b.onclick = function (e) { abrir(visibles, visibles.indexOf(dd), e.currentTarget); }; })(d);
+          if (grupo) {
+            (function (i) { b.onclick = function (e) { abrir(visibles, i, e.currentTarget); }; })(grupo.primero);
+            if (grupo.total > 1) {
+              var contador = el("span", "cal-fotos", String(grupo.total));
+              contador.setAttribute("aria-hidden", "true");
+              b.appendChild(contador);
+            }
           } else { c.classList.add("cal-dia--atenuado"); b.disabled = true; b.tabIndex = -1; }
           c.appendChild(b);
         } else {
