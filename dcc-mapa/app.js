@@ -107,8 +107,9 @@ function renderPanel(){
   const B=BOOKS[n.b-1], g=G[n.g];
   const s=(n.s||[]).filter(x=>x[0]<=level&&x[0]>=n.b);
   const hiddenS=(n.s||[]).some(x=>x[0]>level)||(n.death&&n.death[0]>level);
-  let tl=`<li class="first"><span class="lb">Libro ${n.b} · ${fl(n.f)}</span>Primer encuentro</li>`;
-  s.forEach(x=>tl+=`<li><span class="lb">Libro ${x[0]} · ${BOOKS[x[0]-1].f.split('·')[0].trim()}</span>${x[1]}</li>`);
+  const s0=s.filter(x=>x[0]===n.b), sRest=s.filter(x=>x[0]!==n.b);
+  let tl=`<li class="first"><span class="lb">Libro ${n.b} · ${fl(n.f)} · Primer encuentro</span>${s0.map(x=>x[1]).join('<br><br>')}</li>`;
+  sRest.forEach(x=>tl+=`<li><span class="lb">Libro ${x[0]} · ${BOOKS[x[0]-1].f.split('·')[0].trim()}</span>${x[1]}</li>`);
   if(dead(n)) tl+=`<li class="dead"><span class="lb">Libro ${n.death[0]}</span>${n.death[1]}</li>`;
   const rels=visLinks.filter(l=>id(l.source)===n.id||id(l.target)===n.id).map(l=>{const o=byId[id(l.source)===n.id?id(l.target):id(l.source)];return {o,l};})
     .sort((a,b)=>a.l.b-b.l.b);
