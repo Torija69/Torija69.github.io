@@ -1,7 +1,7 @@
-/* Mis cielos v1.4.1 */
+/* Mis cielos v1.5.0 */
 (function () {
   "use strict";
-  var VERSION = "1.4.1";
+  var VERSION = "1.5.0";
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var SEMANA = ["L", "M", "X", "J", "V", "S", "D"];
   var $ = function (id) { return document.getElementById(id); };
@@ -139,7 +139,7 @@
     img.src = ruta(d);
     img.alt = "Cielo del " + fechaLarga(d.fecha) + ", " + d.tipo;
     $("visor-fecha").textContent = cap(fechaLarga(d.fecha));
-    $("visor-info").textContent = cap(d.tipo) + " · " + d.hora + " · " + datos.lugar + " · " + (pos + 1) + " de " + lista.length;
+    $("visor-info").textContent = cap(d.tipo) + " · " + d.hora + " · " + (d.lugar || datos.lugar) + " · " + (pos + 1) + " de " + lista.length;
     $("visor-ant").disabled = pos === 0;
     $("visor-sig").disabled = pos === lista.length - 1;
     [pos - 1, pos + 1].forEach(function (i) { if (lista[i]) { var p = new Image(); p.src = ruta(lista[i]); } });
