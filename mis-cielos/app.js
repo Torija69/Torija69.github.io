@@ -1,7 +1,7 @@
-/* Mis cielos v1.7.3 */
+/* Mis cielos v1.7.4 */
 (function () {
   "use strict";
-  var VERSION = "1.7.3";
+  var VERSION = "1.7.4";
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var SEMANA = ["L", "M", "X", "J", "V", "S", "D"];
   var $ = function (id) { return document.getElementById(id); };
