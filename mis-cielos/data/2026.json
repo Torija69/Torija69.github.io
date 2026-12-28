@@ -7742,6 +7742,14 @@
   },
   {
    "fecha": "2026-12-25",
+   "hora": "08:05",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-25-09"
+  },
+  {
+   "fecha": "2026-12-25",
    "hora": "08:06",
    "tipo": "amanecer",
    "destacada": false,
