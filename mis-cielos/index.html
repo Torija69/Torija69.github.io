@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="app-version" content="1.8.1">
+<meta name="app-version" content="1.9.0">
 <title>Mis cielos · Torija</title>
 <meta name="description" content="Amaneceres y atardeceres de la Sierra de Guadarrama, organizados por día.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23292c23'/%3E%3Ccircle cx='16' cy='20' r='7' fill='%23d1dc76'/%3E%3Crect x='4' y='20' width='24' height='8' fill='%23292c23'/%3E%3C/svg%3E">
@@ -22,7 +22,7 @@
   <nav aria-label="Secciones">
     <a href="#destacadas">Destacadas</a>
     <a href="#calendario">Calendario</a>
-    <a href="#video">Vídeo</a>
+    <a href="#video" id="nav-video" hidden>Vídeos</a>
   </nav>
   <label class="selector-anio"><span class="visually-hidden">Año</span>
     <select id="anio" aria-label="Año"></select>
@@ -65,19 +65,43 @@
     <div id="cal"></div>
   </section>
 
-  <section class="tj-container bloque" id="video" aria-labelledby="t-video">
-    <div class="video-hueco">
-      <p class="antetitulo">Vídeo del año</p>
-      <h2 class="tj-title" id="t-video">El vídeo del año llega el 1 de enero de 2027</h2>
-      <p class="tj-muted">Tres cielos por mes, en orden, para ver cómo evoluciona el tiempo. Se publicará aquí con la última foto del 31 de diciembre.</p>
+  <section class="tj-container bloque" id="video" aria-labelledby="t-video" hidden>
+    <div class="bloque-cabeza">
+      <h2 class="tj-title" id="t-video">Los vídeos de 2026</h2>
+      <p class="tj-muted">El año entero en dos vídeos. Elige la versión vertical para el móvil o la horizontal para el ordenador.</p>
     </div>
+    <div class="videos">
+      <article class="tj-card video-ficha">
+        <a class="video-portada solo-ancho" href="./video/2026-dos-por-mes-ordenador.mp4" tabindex="-1" aria-hidden="true"><img src="./video/2026-dos-por-mes.webp" alt="" width="1280" height="720" decoding="async"><span class="video-play"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+        <a class="video-portada solo-estrecho" href="./video/2026-dos-por-mes-movil.mp4" tabindex="-1" aria-hidden="true"><img src="./video/2026-dos-por-mes.webp" alt="" width="1280" height="720" decoding="async"><span class="video-play"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+        <h3>Un año de amaneceres</h3>
+        <p>Dos amaneceres por mes, del 10 de enero al 30 de diciembre, con la hora y el lugar del horizonte por donde sale el sol.</p>
+        <p class="tj-muted video-duracion">Duración: 1 min 40 s</p>
+        <div class="video-enlaces">
+          <a class="tj-button" href="./video/2026-dos-por-mes-movil.mp4" aria-label="Ver en móvil: Un año de amaneceres">Ver en móvil <small>24 MB</small></a>
+          <a class="tj-button tj-button--secondary" href="./video/2026-dos-por-mes-ordenador.mp4" aria-label="Ver en ordenador: Un año de amaneceres">Ver en ordenador <small>52 MB</small></a>
+        </div>
+      </article>
+      <article class="tj-card video-ficha">
+        <a class="video-portada solo-ancho" href="./video/2026-pintores-ordenador.mp4" tabindex="-1" aria-hidden="true"><img src="./video/2026-pintores.webp" alt="" width="1280" height="720" decoding="async"><span class="video-play"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+        <a class="video-portada solo-estrecho" href="./video/2026-pintores-movil.mp4" tabindex="-1" aria-hidden="true"><img src="./video/2026-pintores.webp" alt="" width="1280" height="720" decoding="async"><span class="video-play"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span></a>
+        <h3>Doce miradas a un amanecer</h3>
+        <p>Un amanecer de cada mes y cómo lo habría visto un pintor distinto. Interpretaciones creadas con IA.</p>
+        <p class="tj-muted video-duracion">Duración: 1 min 37 s</p>
+        <div class="video-enlaces">
+          <a class="tj-button" href="./video/2026-pintores-movil.mp4" aria-label="Ver en móvil: Doce miradas a un amanecer">Ver en móvil <small>29 MB</small></a>
+          <a class="tj-button tj-button--secondary" href="./video/2026-pintores-ordenador.mp4" aria-label="Ver en ordenador: Doce miradas a un amanecer">Ver en ordenador <small>63 MB</small></a>
+        </div>
+      </article>
+    </div>
+    <p class="tj-muted video-credito">Música: Marcha Radetzky, U.S. Marine Band.</p>
   </section>
 </main>
 
 <footer class="pie">
   <div class="tj-container pie-in">
     <span>Mis cielos · Sierra de Guadarrama</span>
-    <span class="tj-muted"><span id="version">v1.8.1</span> · Diseño Torija</span>
+    <span class="tj-muted"><span id="version">v1.9.0</span> · Diseño Torija</span>
   </div>
 </footer>
 

@@ -1,7 +1,7 @@
-/* Mis cielos v1.8.1 */
+/* Mis cielos v1.9.0 */
 (function () {
   "use strict";
-  var VERSION = "1.8.1";
+  var VERSION = "1.9.0";
   var MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
   var SEMANA = ["L", "M", "X", "J", "V", "S", "D"];
   var $ = function (id) { return document.getElementById(id); };
@@ -39,6 +39,8 @@
     var cifras = [["Días con foto", new Set(dias.map(function (d) { return d.fecha; })).size], ["Amaneceres", amaneceres], ["Atardeceres", dias.length - amaneceres]];
     var dl = $("cifras"); dl.textContent = "";
     cifras.forEach(function (c) { var w = el("div"); w.appendChild(el("dt", null, c[0])); w.appendChild(el("dd", null, String(c[1]))); dl.appendChild(w); });
+    // Los vídeos publicados son los de 2026
+    $("video").hidden = $("nav-video").hidden = datos.anio !== 2026;
     pintarMeses();
     pintarCalendario();
   }

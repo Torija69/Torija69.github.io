@@ -68,10 +68,22 @@ body.torija { margin: 0; min-height: 100dvh; }
 .cal-dia--atenuado img { opacity: .2; filter: grayscale(1); }
 .cal-dia--atenuado button { cursor: default; }
 
-/* Vídeo */
-.video-hueco { background: var(--tj-text); color: var(--tj-surface); border-radius: var(--tj-radius-card); padding: clamp(var(--tj-space-6),5vw,var(--tj-space-12)); }
-.video-hueco .antetitulo { color: var(--tj-accent); }
-.video-hueco .tj-muted { color: rgb(251 250 245 / 78%); margin: 0; max-width: 60ch; }
+/* Vídeos */
+#video[hidden], .cabecera nav a[hidden] { display: none; }
+#video { scroll-margin-top: 56px; }
+.videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--tj-space-6); }
+.torija .video-ficha { display: flex; flex-direction: column; }
+.video-portada { position: relative; border-radius: 8px; overflow: hidden; background: var(--tj-text); margin-bottom: var(--tj-space-4); }
+.video-portada img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.video-play { position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; display: grid; place-items: center; border-radius: 50%; background: var(--tj-accent); color: var(--tj-text); opacity: .92; }
+.video-portada:hover .video-play { opacity: 1; }
+.solo-ancho { display: block; }
+.solo-estrecho { display: none; }
+.torija .video-duracion { font-size: var(--tj-text-sm); }
+.video-enlaces { display: flex; flex-wrap: wrap; gap: var(--tj-space-3); margin-top: auto; }
+.video-enlaces .tj-button { text-decoration: none; }
+.video-enlaces small { font-weight: 500; }
+.video-credito { margin: var(--tj-space-4) 0 0; font-size: var(--tj-text-sm); }
 
 /* Pie */
 .pie { border-top: 1px solid var(--tj-border); margin-top: var(--tj-space-12); }
@@ -98,6 +110,9 @@ body.torija { margin: 0; min-height: 100dvh; }
   .portada { grid-template-columns: 1fr; }
   .cabecera nav { display: none; }
   .selector-anio { margin-left: auto; }
+  .videos { grid-template-columns: 1fr; }
+  .solo-ancho { display: none; }
+  .solo-estrecho { display: block; }
 }
 @media (max-width: 420px) {
   .cifras dd { font-size: var(--tj-text-lg); }
