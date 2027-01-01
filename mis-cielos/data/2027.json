@@ -1,0 +1,85 @@
+{
+ "anio": 2027,
+ "lugar": "Sierra de Guadarrama",
+ "dias": [
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:02",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:02",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-02"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:23",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-03"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:24",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-04"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:24",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-05"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:37",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-06"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:38",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-07"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:41",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-08"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "08:41",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-09"
+  },
+  {
+   "fecha": "2027-01-01",
+   "hora": "09:03",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2027-01-01-10"
+  }
+ ]
+}

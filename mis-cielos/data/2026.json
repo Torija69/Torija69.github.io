@@ -8078,6 +8078,69 @@
    "destacada": false,
    "video": false,
    "archivo": "2026-12-30-06"
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "18:19",
+   "tipo": "atardecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-30-07"
+  },
+  {
+   "fecha": "2026-12-30",
+   "hora": "20:43",
+   "tipo": "atardecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-30-08"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "07:56",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "08:30",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-31-02"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "08:36",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-31-03"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "08:43",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-31-04"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "08:43",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-31-05"
+  },
+  {
+   "fecha": "2026-12-31",
+   "hora": "21:31",
+   "tipo": "atardecer",
+   "destacada": false,
+   "video": false,
+   "archivo": "2026-12-31-06"
   }
  ]
 }
