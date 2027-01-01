@@ -414,6 +414,14 @@
    "archivo": "2026-01-21-02"
   },
   {
+   "fecha": "2026-01-22",
+   "hora": "07:59",
+   "tipo": "amanecer",
+   "destacada": false,
+   "video": false,
+   "lugar": "De viaje"
+  },
+  {
    "fecha": "2026-01-23",
    "hora": "08:10",
    "tipo": "amanecer",
